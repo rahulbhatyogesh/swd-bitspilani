@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Dues Portal</title>
+<style>
+  /* 1. THEME: every colour lives here, so a re-theme means editing only this block */
+  :root {
+    --dark: #1d4168;
+    --mid: #3f73a8;
+    --light: #b9d2ea;
+    --pale: #edf4fb;
+    --line: #a9c2da;
+    --text: #1c2733;
+    --alert: #a3261d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font: 16px/1.6 Arial, Helvetica, sans-serif;
+    color: var(--text);
+    /* 2. DOTTED BACKGROUND: one small gradient dot, tiled */
+    background: radial-gradient(var(--light) 1.5px, transparent 1.5px) 0 0 / 14px 14px var(--pale);
+  }
+
+  /* 3. CENTRED PAGE: max-width + auto side margins */
+  .page {
+    max-width: 1350px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #fff;
+    border: solid var(--line);
+    border-width: 0 1px;
+  }
+
+  .demo-note {
+    padding: 4px 35px;
+    background: #fff3cd;
+    font-size: 14px;
+  }
+
+  .topbar { padding: 8px 35px; }
+  .badge {
+    display: inline-block;
+    padding: 6px 28px;
+    border-radius: 3px;
+    background: linear-gradient(var(--mid), var(--dark));
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgb(0 0 0 / .25);
+  }
+
+  .banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 35px;
+    background: linear-gradient(var(--pale), var(--light));
+    border: solid var(--line);
+    border-width: 1px 0;
+  }
+  .banner h1 { margin: 0; font-size: 28px; color: var(--dark); }
+  .banner em { font-family: Georgia, serif; }
+
+  /* 4. TWO COLUMNS: fixed sidebar, flexible content.
+     minmax(0, 1fr) lets the wide table scroll instead of stretching the page */
+  .layout {
+    display: grid;
+    grid-template-columns: 275px minmax(0, 1fr);
+    gap: 28px;
+    padding: 23px 35px;
+  }
+
+  .sidebar {
+    border: 1px solid var(--line);
+    background: linear-gradient(var(--pale), var(--light));
+  }
+  .student { padding: 18px 16px; background: #fff; }
+  .student p { margin: 0 0 16px; }
+  .student b { color: var(--dark); }
+  .sidebar button {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(#fff, var(--pale));
+    font: bold 16px Arial, sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sidebar button:last-child { border-bottom: 1px solid var(--line); }
+  .sidebar button:hover,
+  .sidebar button.active { background: var(--light); }
+
+  .content {
+    padding: 23px 25px;
+    border: 1px solid #dde6ee;
+    box-shadow: 2px 2px 6px rgb(0 0 0 / .1);
+  }
+  .pill {
+    padding: 9px 18px;
+    border-radius: 22px;
+    background: linear-gradient(90deg, var(--pale), var(--light));
+    font-weight: bold;
+  }
+  h2 { margin: 22px 0 18px; padding-bottom: 8px; border-bottom: 1px solid #ccc; font-size: 24px; color: var(--dark); }
+  h3 { font-size: 20px; color: var(--dark); }
+  .alert { color: var(--alert); font-size: 20px; font-weight: bold; }
+
+  /* 5. TABLES */
+  .scroll { overflow-x: auto; margin-bottom: 25px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 5px; border: 1px solid #d3dfea; }
+  th { padding: 10px; background: linear-gradient(var(--mid), var(--dark)); color: #fff; }
+  tbody tr:nth-child(odd) { background: var(--pale); }   /* zebra stripes */
+  .negative { color: var(--alert); font-weight: bold; }
+
+  select { width: 425px; max-width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 3px; font-size: 16px; background: #fff; }
+
+  /* 6. RESPONSIVE: stack the columns on small screens */
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .banner { flex-wrap: wrap; padding: 8px 16px; }
+    .topbar, .demo-note { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="topbar"><span class="badge">BITS - PILANI</span></div>
+    <div class="banner">
+      <h1>STUDENT WELFARE DIVISION</h1>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="student">
+        <p><b>Student Name:</b> RAHUL BHAT YOGESH</p>
+        <p><b>Student ID:</b> 2023B4A31035P</p>
+      </div>
+      <button data-view="deposits">Deposits</button>
+      <button data-view="arrears" class="active">Arrears</button>
+    </aside>
+
+    <main class="content">
+      <div class="pill">&#9733;&nbsp; MY FINANCE</div>
+
+      <section id="arrears">
+        <h2>Student Arrears</h2>
+        <p class="alert">Your arrear details for the current academic year:</p>
+        <p><b>Note:</b> a negative balance means the student has to pay.</p>
+        <div class="scroll"><table id="ledger"></table></div>
+        <div class="scroll"><table id="splitup"></table></div>
+        <h3>Dues by category</h3>
+        <select id="category" aria-label="Dues category"></select>
+        <p id="categoryTotal" aria-live="polite"></p>
+      </section>
+
+      <section id="deposits" hidden>
+        <h2>Deposits</h2>
+        <div class="scroll"><table id="depositTable"></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  // 1. DATA: a real site would get this from a server, e.g. with fetch()
+  const OPENING_BALANCE = 8000;
+  const months = [
+    { month: "5/2026", mess: 7381, electricity: 360, deposit: 11000,     fee: 0,     other: { CROOM: 260, SU: 450} },
+    { month: "8/2026", mess: 8735, electricity: 600, deposit: 0,     fee: 0,     other: { MESS_ADD: 900, GRUB: 400, HC: 700} },
+    { month: "9/2026", mess: 7925, electricity: 834, deposit: 0,     fee: 0,     other: { MESS_ADD: 690, SPORTS_UNION: 2800, HC: 700 } },
+    { month: "10/2026", mess: 8100, electricity: 1558, deposit: 0,     fee: 0,     other: { MESS_ADD: 1050, OASIS: 2900, HC: 700} },
+    { month: "11/2026", mess: 7825, electricity: 600, deposit: 0, fee: 0,     other: { MESS_ADD: 780, CANTEEN: 780, HC: 700 } },
+    { month: "12/2026", mess: 4245, electricity: 354, deposit: 0,     fee: 0, other: { MESS_ADD: 650, HC: 700, IP:499} },
+  ];
+
+  // One row per payment; the amount matches the 4/2026 deposit above
+  const deposits = [
+    ["5023", 362481, "PayU", "CB0142637973", "PayU", "YES", "28 Sep 2026"],
+  ];
+
+  // 2. LOGIC: each month's closing balance becomes the next month's opening balance
+  const sum = (numbers) => numbers.reduce((total, n) => total + n, 0);
+
+  let balance = OPENING_BALANCE;
+  const ledger = months.map((m, i) => {
+    const opening = balance;
+    const other = sum(Object.values(m.other));
+    balance = opening + m.deposit - m.mess - m.electricity - other - m.fee;
+    return [i, m.month, opening, m.mess, m.electricity, other, m.deposit, m.fee, balance];
+  });
+
+  // 3. RENDERING: one function builds every table on the page
+  function renderTable(id, headings, rows) {
+    const table = document.getElementById(id);
+    const headRow = table.createTHead().insertRow();
+    for (const heading of headings) {
+      const th = document.createElement("th");
+      th.textContent = heading;
+      headRow.append(th);
+    }
+    const body = table.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const value of row) {
+        const td = tr.insertCell();
+        td.textContent = value;
+        if (value < 0) td.className = "negative";
+      }
+    }
+  }
+
+  renderTable("ledger",
+    ["NO.", "MONTH", "OPENING BALANCE", "MESS BILL", "ELECTRICITY BILL", "OTHER DUES", "DEPOSIT", "FEE", "CLOSING BALANCE"],
+    ledger);
+
+  renderTable("splitup", ["MONTH", "SPLIT-UP OF OTHER DUES"],
+    months.map((m) => [m.month, Object.entries(m.other).map(([name, amount]) => `${name}: ${amount}`).join(", ")]));
+
+  renderTable("depositTable",
+    ["RECEIPT NO.", "AMOUNT", "DEPOSIT MODE", "DEPOSIT NUMBER", "BANK NAME", "ACCOUNTED", "ENTRY DATE"],
+    deposits);
+
+  // 4. DROPDOWN: a Set removes duplicate category names
+  const select = document.getElementById("category");
+  const categories = [...new Set(months.flatMap((m) => Object.keys(m.other)))];
+  select.add(new Option("-- Select category --", ""));
+  categories.forEach((name) => select.add(new Option(name, name)));
+
+  select.addEventListener("change", () => {
+    const total = sum(months.map((m) => m.other[select.value] ?? 0));
+    document.getElementById("categoryTotal").textContent =
+      select.value ? `Total ${select.value} dues: ${total}` : "";
+  });
+
+  // 5. SIDEBAR: show the chosen section, hide the other
+  const buttons = document.querySelectorAll(".sidebar button");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.toggle("active", b === button));
+      document.querySelectorAll("main section").forEach((section) => {
+        section.hidden = section.id !== button.dataset.view;
+      });
+    });
+  });
+</script>
+</body>
+</html>
